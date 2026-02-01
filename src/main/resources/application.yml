@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: obituary-alimtalk
+  profiles:
+    active: local
+  main:
+    allow-bean-definition-overriding: true
+
+# OpenAPI Settings
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    display-request-duration: true
+    groups-order: DESC
+    operations-sorter: alpha
+  show-actuator: true
+
+# Logging
+logging:
+  level:
+    root: INFO
+    net.si.obituaryalimtalk: DEBUG
+

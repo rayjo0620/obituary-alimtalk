@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    # Prod connection details should be managed via Secrets Manager
+    # This is a placeholder for the Secrets Manager integration
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+
+# Production security: Disable Swagger and API Docs
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+# Secrets Manager integration (example following official convention)
+# spring:
+#   config:
+#     import:
+#       - aws-secretsmanager:obituary-alimtalk/${spring.profiles.active}/common/database/credentials
+
